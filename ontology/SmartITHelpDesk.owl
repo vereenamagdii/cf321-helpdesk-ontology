@@ -1,0 +1,378 @@
+<?xml version="1.0"?>
+<Ontology xmlns="http://www.w3.org/2002/07/owl#"
+     xml:base="http://www.semanticweb.org/smartithelpdesk"
+     xmlns:rdf="http://www.w3.org/1999/02/22-rdf-syntax-ns#"
+     xmlns:xml="http://www.w3.org/XML/1998/namespace"
+     xmlns:xsd="http://www.w3.org/2001/XMLSchema#"
+     xmlns:rdfs="http://www.w3.org/2000/01/rdf-schema#"
+     ontologyIRI="http://www.semanticweb.org/smartithelpdesk">
+    <Prefix name="" IRI="http://www.semanticweb.org/smartithelpdesk#"/>
+    <Prefix name="owl" IRI="http://www.w3.org/2002/07/owl#"/>
+    <Prefix name="rdf" IRI="http://www.w3.org/1999/02/22-rdf-syntax-ns#"/>
+    <Prefix name="xml" IRI="http://www.w3.org/XML/1998/namespace"/>
+    <Prefix name="xsd" IRI="http://www.w3.org/2001/XMLSchema#"/>
+    <Prefix name="rdfs" IRI="http://www.w3.org/2000/01/rdf-schema#"/>
+    <Annotation><AnnotationProperty abbreviatedIRI="rdfs:label"/><Literal xml:lang="en">Smart IT Help Desk Ontology</Literal></Annotation>
+    <Annotation><AnnotationProperty abbreviatedIRI="rdfs:comment"/><Literal xml:lang="en">Models issue types, services, support teams and tickets. A reasoner infers the responsible team (property chain), the ticket priority (SWRL rules and service tiers) and ticket categories (defined classes).</Literal></Annotation>
+    <Annotation><AnnotationProperty abbreviatedIRI="owl:versionInfo"/><Literal>2.0</Literal></Annotation>
+    <Declaration><Class IRI="#Issue"/></Declaration>
+    <Declaration><Class IRI="#Service"/></Declaration>
+    <Declaration><Class IRI="#SupportTeam"/></Declaration>
+    <Declaration><Class IRI="#User"/></Declaration>
+    <Declaration><Class IRI="#Ticket"/></Declaration>
+    <Declaration><Class IRI="#Priority"/></Declaration>
+    <Declaration><Class IRI="#HardwareIssue"/></Declaration>
+    <Declaration><Class IRI="#NetworkIssue"/></Declaration>
+    <Declaration><Class IRI="#SoftwareIssue"/></Declaration>
+    <Declaration><Class IRI="#AccountIssue"/></Declaration>
+    <Declaration><Class IRI="#HardwareTeam"/></Declaration>
+    <Declaration><Class IRI="#NetworkTeam"/></Declaration>
+    <Declaration><Class IRI="#SoftwareTeam"/></Declaration>
+    <Declaration><Class IRI="#AccountTeam"/></Declaration>
+    <Declaration><Class IRI="#EmailService"/></Declaration>
+    <Declaration><Class IRI="#NetworkService"/></Declaration>
+    <Declaration><Class IRI="#PrintingService"/></Declaration>
+    <Declaration><Class IRI="#StudentPortalService"/></Declaration>
+    <Declaration><Class IRI="#LMSService"/></Declaration>
+    <Declaration><Class IRI="#CriticalService"/></Declaration>
+    <Declaration><Class IRI="#ImportantService"/></Declaration>
+    <Declaration><Class IRI="#StandardService"/></Declaration>
+    <Declaration><Class IRI="#Student"/></Declaration>
+    <Declaration><Class IRI="#Staff"/></Declaration>
+    <Declaration><Class IRI="#NetworkTicket"/></Declaration>
+    <Declaration><Class IRI="#PrintingTicket"/></Declaration>
+    <Declaration><Class IRI="#LMSTicket"/></Declaration>
+    <Declaration><Class IRI="#EmailTicket"/></Declaration>
+    <Declaration><Class IRI="#PortalTicket"/></Declaration>
+    <Declaration><Class IRI="#AssignedTicket"/></Declaration>
+    <Declaration><Class IRI="#StudentTicket"/></Declaration>
+    <Declaration><Class IRI="#StaffTicket"/></Declaration>
+    <Declaration><Class IRI="#NetworkTeamTicket"/></Declaration>
+    <Declaration><Class IRI="#HardwareTeamTicket"/></Declaration>
+    <Declaration><Class IRI="#SoftwareTeamTicket"/></Declaration>
+    <Declaration><Class IRI="#AccountTeamTicket"/></Declaration>
+    <Declaration><Class IRI="#HighPriorityTicket"/></Declaration>
+    <Declaration><Class IRI="#MediumPriorityTicket"/></Declaration>
+    <Declaration><Class IRI="#LowPriorityTicket"/></Declaration>
+    <Declaration><Class IRI="#HardwareIssueTicket"/></Declaration>
+    <Declaration><Class IRI="#NetworkIssueTicket"/></Declaration>
+    <Declaration><Class IRI="#SoftwareIssueTicket"/></Declaration>
+    <Declaration><Class IRI="#AccountIssueTicket"/></Declaration>
+    <Declaration><Class IRI="#OpenTicket"/></Declaration>
+    <Declaration><Class IRI="#ActiveTicket"/></Declaration>
+    <Declaration><ObjectProperty IRI="#assignedTo"/></Declaration>
+    <Declaration><ObjectProperty IRI="#hasAffectedService"/></Declaration>
+    <Declaration><ObjectProperty IRI="#hasIssueType"/></Declaration>
+    <Declaration><ObjectProperty IRI="#hasPriority"/></Declaration>
+    <Declaration><ObjectProperty IRI="#isSupportedBy"/></Declaration>
+    <Declaration><ObjectProperty IRI="#reportedBy"/></Declaration>
+    <Declaration><ObjectProperty IRI="#supportsService"/></Declaration>
+    <Declaration><DataProperty IRI="#issueDescription"/></Declaration>
+    <Declaration><DataProperty IRI="#ticketID"/></Declaration>
+    <Declaration><DataProperty IRI="#ticketStatus"/></Declaration>
+    <Declaration><DataProperty IRI="#userName"/></Declaration>
+    <Declaration><NamedIndividual IRI="#Account_Team"/></Declaration>
+    <Declaration><NamedIndividual IRI="#Hardware_Team"/></Declaration>
+    <Declaration><NamedIndividual IRI="#Network_Team"/></Declaration>
+    <Declaration><NamedIndividual IRI="#Software_Team"/></Declaration>
+    <Declaration><NamedIndividual IRI="#Email_Service"/></Declaration>
+    <Declaration><NamedIndividual IRI="#Network_Service"/></Declaration>
+    <Declaration><NamedIndividual IRI="#Printing_Service"/></Declaration>
+    <Declaration><NamedIndividual IRI="#Portal_Service"/></Declaration>
+    <Declaration><NamedIndividual IRI="#LMS_Service"/></Declaration>
+    <Declaration><NamedIndividual IRI="#WiFi_Issue"/></Declaration>
+    <Declaration><NamedIndividual IRI="#Printer_Issue"/></Declaration>
+    <Declaration><NamedIndividual IRI="#Software_Error"/></Declaration>
+    <Declaration><NamedIndividual IRI="#Email_Login_Issue"/></Declaration>
+    <Declaration><NamedIndividual IRI="#Student_01"/></Declaration>
+    <Declaration><NamedIndividual IRI="#Staff_01"/></Declaration>
+    <Declaration><NamedIndividual IRI="#Ticket_101"/></Declaration>
+    <Declaration><NamedIndividual IRI="#Ticket_102"/></Declaration>
+    <Declaration><NamedIndividual IRI="#Ticket_103"/></Declaration>
+    <Declaration><NamedIndividual IRI="#Priority_High"/></Declaration>
+    <Declaration><NamedIndividual IRI="#Priority_Medium"/></Declaration>
+    <Declaration><NamedIndividual IRI="#Priority_Low"/></Declaration>
+    <AnnotationAssertion><AnnotationProperty abbreviatedIRI="rdfs:label"/><IRI>#Issue</IRI><Literal xml:lang="en">Issue</Literal></AnnotationAssertion>
+    <AnnotationAssertion><AnnotationProperty abbreviatedIRI="rdfs:comment"/><IRI>#Issue</IRI><Literal xml:lang="en">A category of problem that can be reported in a ticket.</Literal></AnnotationAssertion>
+    <AnnotationAssertion><AnnotationProperty abbreviatedIRI="rdfs:label"/><IRI>#Service</IRI><Literal xml:lang="en">Service</Literal></AnnotationAssertion>
+    <AnnotationAssertion><AnnotationProperty abbreviatedIRI="rdfs:comment"/><IRI>#Service</IRI><Literal xml:lang="en">An IT service offered by the university that users can report problems about.</Literal></AnnotationAssertion>
+    <AnnotationAssertion><AnnotationProperty abbreviatedIRI="rdfs:label"/><IRI>#SupportTeam</IRI><Literal xml:lang="en">Support Team</Literal></AnnotationAssertion>
+    <AnnotationAssertion><AnnotationProperty abbreviatedIRI="rdfs:comment"/><IRI>#SupportTeam</IRI><Literal xml:lang="en">A team that supports one or more services and handles tickets.</Literal></AnnotationAssertion>
+    <AnnotationAssertion><AnnotationProperty abbreviatedIRI="rdfs:label"/><IRI>#User</IRI><Literal xml:lang="en">User</Literal></AnnotationAssertion>
+    <AnnotationAssertion><AnnotationProperty abbreviatedIRI="rdfs:comment"/><IRI>#User</IRI><Literal xml:lang="en">A person who can report a ticket.</Literal></AnnotationAssertion>
+    <AnnotationAssertion><AnnotationProperty abbreviatedIRI="rdfs:label"/><IRI>#Ticket</IRI><Literal xml:lang="en">Ticket</Literal></AnnotationAssertion>
+    <AnnotationAssertion><AnnotationProperty abbreviatedIRI="rdfs:comment"/><IRI>#Ticket</IRI><Literal xml:lang="en">A help desk request reported by a user about an affected service. It has exactly one issue type, reporter, affected service and priority.</Literal></AnnotationAssertion>
+    <AnnotationAssertion><AnnotationProperty abbreviatedIRI="rdfs:label"/><IRI>#Priority</IRI><Literal xml:lang="en">Priority</Literal></AnnotationAssertion>
+    <AnnotationAssertion><AnnotationProperty abbreviatedIRI="rdfs:comment"/><IRI>#Priority</IRI><Literal xml:lang="en">An urgency level (High, Medium or Low) inferred for a ticket.</Literal></AnnotationAssertion>
+    <AnnotationAssertion><AnnotationProperty abbreviatedIRI="rdfs:label"/><IRI>#HardwareIssue</IRI><Literal xml:lang="en">Hardware Issue</Literal></AnnotationAssertion>
+    <AnnotationAssertion><AnnotationProperty abbreviatedIRI="rdfs:comment"/><IRI>#HardwareIssue</IRI><Literal xml:lang="en">A problem with physical equipment such as printers or computers.</Literal></AnnotationAssertion>
+    <AnnotationAssertion><AnnotationProperty abbreviatedIRI="rdfs:label"/><IRI>#NetworkIssue</IRI><Literal xml:lang="en">Network Issue</Literal></AnnotationAssertion>
+    <AnnotationAssertion><AnnotationProperty abbreviatedIRI="rdfs:comment"/><IRI>#NetworkIssue</IRI><Literal xml:lang="en">A connectivity problem such as WiFi or internet access.</Literal></AnnotationAssertion>
+    <AnnotationAssertion><AnnotationProperty abbreviatedIRI="rdfs:label"/><IRI>#SoftwareIssue</IRI><Literal xml:lang="en">Software Issue</Literal></AnnotationAssertion>
+    <AnnotationAssertion><AnnotationProperty abbreviatedIRI="rdfs:comment"/><IRI>#SoftwareIssue</IRI><Literal xml:lang="en">A problem caused by an application or software error.</Literal></AnnotationAssertion>
+    <AnnotationAssertion><AnnotationProperty abbreviatedIRI="rdfs:label"/><IRI>#AccountIssue</IRI><Literal xml:lang="en">Account Issue</Literal></AnnotationAssertion>
+    <AnnotationAssertion><AnnotationProperty abbreviatedIRI="rdfs:comment"/><IRI>#AccountIssue</IRI><Literal xml:lang="en">A problem with a user account such as login or password.</Literal></AnnotationAssertion>
+    <AnnotationAssertion><AnnotationProperty abbreviatedIRI="rdfs:label"/><IRI>#HardwareTeam</IRI><Literal xml:lang="en">Hardware Team</Literal></AnnotationAssertion>
+    <AnnotationAssertion><AnnotationProperty abbreviatedIRI="rdfs:comment"/><IRI>#HardwareTeam</IRI><Literal xml:lang="en">Support team for hardware services.</Literal></AnnotationAssertion>
+    <AnnotationAssertion><AnnotationProperty abbreviatedIRI="rdfs:label"/><IRI>#NetworkTeam</IRI><Literal xml:lang="en">Network Team</Literal></AnnotationAssertion>
+    <AnnotationAssertion><AnnotationProperty abbreviatedIRI="rdfs:comment"/><IRI>#NetworkTeam</IRI><Literal xml:lang="en">Support team for network services.</Literal></AnnotationAssertion>
+    <AnnotationAssertion><AnnotationProperty abbreviatedIRI="rdfs:label"/><IRI>#SoftwareTeam</IRI><Literal xml:lang="en">Software Team</Literal></AnnotationAssertion>
+    <AnnotationAssertion><AnnotationProperty abbreviatedIRI="rdfs:comment"/><IRI>#SoftwareTeam</IRI><Literal xml:lang="en">Support team for software services.</Literal></AnnotationAssertion>
+    <AnnotationAssertion><AnnotationProperty abbreviatedIRI="rdfs:label"/><IRI>#AccountTeam</IRI><Literal xml:lang="en">Account Team</Literal></AnnotationAssertion>
+    <AnnotationAssertion><AnnotationProperty abbreviatedIRI="rdfs:comment"/><IRI>#AccountTeam</IRI><Literal xml:lang="en">Support team for accounts, portal and email.</Literal></AnnotationAssertion>
+    <AnnotationAssertion><AnnotationProperty abbreviatedIRI="rdfs:label"/><IRI>#EmailService</IRI><Literal xml:lang="en">Email Service</Literal></AnnotationAssertion>
+    <AnnotationAssertion><AnnotationProperty abbreviatedIRI="rdfs:comment"/><IRI>#EmailService</IRI><Literal xml:lang="en">The university email service.</Literal></AnnotationAssertion>
+    <AnnotationAssertion><AnnotationProperty abbreviatedIRI="rdfs:label"/><IRI>#NetworkService</IRI><Literal xml:lang="en">Network Service</Literal></AnnotationAssertion>
+    <AnnotationAssertion><AnnotationProperty abbreviatedIRI="rdfs:comment"/><IRI>#NetworkService</IRI><Literal xml:lang="en">The campus network and WiFi service.</Literal></AnnotationAssertion>
+    <AnnotationAssertion><AnnotationProperty abbreviatedIRI="rdfs:label"/><IRI>#PrintingService</IRI><Literal xml:lang="en">Printing Service</Literal></AnnotationAssertion>
+    <AnnotationAssertion><AnnotationProperty abbreviatedIRI="rdfs:comment"/><IRI>#PrintingService</IRI><Literal xml:lang="en">The campus printing service.</Literal></AnnotationAssertion>
+    <AnnotationAssertion><AnnotationProperty abbreviatedIRI="rdfs:label"/><IRI>#StudentPortalService</IRI><Literal xml:lang="en">Student Portal Service</Literal></AnnotationAssertion>
+    <AnnotationAssertion><AnnotationProperty abbreviatedIRI="rdfs:comment"/><IRI>#StudentPortalService</IRI><Literal xml:lang="en">The student portal web service.</Literal></AnnotationAssertion>
+    <AnnotationAssertion><AnnotationProperty abbreviatedIRI="rdfs:label"/><IRI>#LMSService</IRI><Literal xml:lang="en">LMS Service</Literal></AnnotationAssertion>
+    <AnnotationAssertion><AnnotationProperty abbreviatedIRI="rdfs:comment"/><IRI>#LMSService</IRI><Literal xml:lang="en">The learning management system (LMS) service.</Literal></AnnotationAssertion>
+    <AnnotationAssertion><AnnotationProperty abbreviatedIRI="rdfs:label"/><IRI>#CriticalService</IRI><Literal xml:lang="en">Critical Service</Literal></AnnotationAssertion>
+    <AnnotationAssertion><AnnotationProperty abbreviatedIRI="rdfs:comment"/><IRI>#CriticalService</IRI><Literal xml:lang="en">Service tier: services whose failure blocks many users. Tickets on them get High priority.</Literal></AnnotationAssertion>
+    <AnnotationAssertion><AnnotationProperty abbreviatedIRI="rdfs:label"/><IRI>#ImportantService</IRI><Literal xml:lang="en">Important Service</Literal></AnnotationAssertion>
+    <AnnotationAssertion><AnnotationProperty abbreviatedIRI="rdfs:comment"/><IRI>#ImportantService</IRI><Literal xml:lang="en">Service tier: services that matter for study or work but have workarounds. Tickets get Medium priority.</Literal></AnnotationAssertion>
+    <AnnotationAssertion><AnnotationProperty abbreviatedIRI="rdfs:label"/><IRI>#StandardService</IRI><Literal xml:lang="en">Standard Service</Literal></AnnotationAssertion>
+    <AnnotationAssertion><AnnotationProperty abbreviatedIRI="rdfs:comment"/><IRI>#StandardService</IRI><Literal xml:lang="en">Service tier: convenience services. Tickets get Low priority.</Literal></AnnotationAssertion>
+    <AnnotationAssertion><AnnotationProperty abbreviatedIRI="rdfs:label"/><IRI>#Student</IRI><Literal xml:lang="en">Student</Literal></AnnotationAssertion>
+    <AnnotationAssertion><AnnotationProperty abbreviatedIRI="rdfs:comment"/><IRI>#Student</IRI><Literal xml:lang="en">A student user.</Literal></AnnotationAssertion>
+    <AnnotationAssertion><AnnotationProperty abbreviatedIRI="rdfs:label"/><IRI>#Staff</IRI><Literal xml:lang="en">Staff</Literal></AnnotationAssertion>
+    <AnnotationAssertion><AnnotationProperty abbreviatedIRI="rdfs:comment"/><IRI>#Staff</IRI><Literal xml:lang="en">A staff member user.</Literal></AnnotationAssertion>
+    <AnnotationAssertion><AnnotationProperty abbreviatedIRI="rdfs:label"/><IRI>#NetworkTicket</IRI><Literal xml:lang="en">Network Ticket</Literal></AnnotationAssertion>
+    <AnnotationAssertion><AnnotationProperty abbreviatedIRI="rdfs:comment"/><IRI>#NetworkTicket</IRI><Literal xml:lang="en">Defined class: a ticket whose affected service is a network service.</Literal></AnnotationAssertion>
+    <AnnotationAssertion><AnnotationProperty abbreviatedIRI="rdfs:label"/><IRI>#PrintingTicket</IRI><Literal xml:lang="en">Printing Ticket</Literal></AnnotationAssertion>
+    <AnnotationAssertion><AnnotationProperty abbreviatedIRI="rdfs:comment"/><IRI>#PrintingTicket</IRI><Literal xml:lang="en">Defined class: a ticket whose affected service is a printing service.</Literal></AnnotationAssertion>
+    <AnnotationAssertion><AnnotationProperty abbreviatedIRI="rdfs:label"/><IRI>#LMSTicket</IRI><Literal xml:lang="en">LMS Ticket</Literal></AnnotationAssertion>
+    <AnnotationAssertion><AnnotationProperty abbreviatedIRI="rdfs:comment"/><IRI>#LMSTicket</IRI><Literal xml:lang="en">Defined class: a ticket whose affected service is the LMS.</Literal></AnnotationAssertion>
+    <AnnotationAssertion><AnnotationProperty abbreviatedIRI="rdfs:label"/><IRI>#EmailTicket</IRI><Literal xml:lang="en">Email Ticket</Literal></AnnotationAssertion>
+    <AnnotationAssertion><AnnotationProperty abbreviatedIRI="rdfs:comment"/><IRI>#EmailTicket</IRI><Literal xml:lang="en">Defined class: a ticket whose affected service is the email service.</Literal></AnnotationAssertion>
+    <AnnotationAssertion><AnnotationProperty abbreviatedIRI="rdfs:label"/><IRI>#PortalTicket</IRI><Literal xml:lang="en">Portal Ticket</Literal></AnnotationAssertion>
+    <AnnotationAssertion><AnnotationProperty abbreviatedIRI="rdfs:comment"/><IRI>#PortalTicket</IRI><Literal xml:lang="en">Defined class: a ticket whose affected service is the student portal.</Literal></AnnotationAssertion>
+    <AnnotationAssertion><AnnotationProperty abbreviatedIRI="rdfs:label"/><IRI>#AssignedTicket</IRI><Literal xml:lang="en">Assigned Ticket</Literal></AnnotationAssertion>
+    <AnnotationAssertion><AnnotationProperty abbreviatedIRI="rdfs:comment"/><IRI>#AssignedTicket</IRI><Literal xml:lang="en">Defined class: a ticket assigned to some support team (inferred by the property chain).</Literal></AnnotationAssertion>
+    <AnnotationAssertion><AnnotationProperty abbreviatedIRI="rdfs:label"/><IRI>#StudentTicket</IRI><Literal xml:lang="en">Student Ticket</Literal></AnnotationAssertion>
+    <AnnotationAssertion><AnnotationProperty abbreviatedIRI="rdfs:comment"/><IRI>#StudentTicket</IRI><Literal xml:lang="en">Defined class: a ticket reported by a student.</Literal></AnnotationAssertion>
+    <AnnotationAssertion><AnnotationProperty abbreviatedIRI="rdfs:label"/><IRI>#StaffTicket</IRI><Literal xml:lang="en">Staff Ticket</Literal></AnnotationAssertion>
+    <AnnotationAssertion><AnnotationProperty abbreviatedIRI="rdfs:comment"/><IRI>#StaffTicket</IRI><Literal xml:lang="en">Defined class: a ticket reported by a staff member.</Literal></AnnotationAssertion>
+    <AnnotationAssertion><AnnotationProperty abbreviatedIRI="rdfs:label"/><IRI>#NetworkTeamTicket</IRI><Literal xml:lang="en">Network Team Ticket</Literal></AnnotationAssertion>
+    <AnnotationAssertion><AnnotationProperty abbreviatedIRI="rdfs:comment"/><IRI>#NetworkTeamTicket</IRI><Literal xml:lang="en">Defined class: a ticket assigned to the Network Team.</Literal></AnnotationAssertion>
+    <AnnotationAssertion><AnnotationProperty abbreviatedIRI="rdfs:label"/><IRI>#HardwareTeamTicket</IRI><Literal xml:lang="en">Hardware Team Ticket</Literal></AnnotationAssertion>
+    <AnnotationAssertion><AnnotationProperty abbreviatedIRI="rdfs:comment"/><IRI>#HardwareTeamTicket</IRI><Literal xml:lang="en">Defined class: a ticket assigned to the Hardware Team.</Literal></AnnotationAssertion>
+    <AnnotationAssertion><AnnotationProperty abbreviatedIRI="rdfs:label"/><IRI>#SoftwareTeamTicket</IRI><Literal xml:lang="en">Software Team Ticket</Literal></AnnotationAssertion>
+    <AnnotationAssertion><AnnotationProperty abbreviatedIRI="rdfs:comment"/><IRI>#SoftwareTeamTicket</IRI><Literal xml:lang="en">Defined class: a ticket assigned to the Software Team.</Literal></AnnotationAssertion>
+    <AnnotationAssertion><AnnotationProperty abbreviatedIRI="rdfs:label"/><IRI>#AccountTeamTicket</IRI><Literal xml:lang="en">Account Team Ticket</Literal></AnnotationAssertion>
+    <AnnotationAssertion><AnnotationProperty abbreviatedIRI="rdfs:comment"/><IRI>#AccountTeamTicket</IRI><Literal xml:lang="en">Defined class: a ticket assigned to the Account Team.</Literal></AnnotationAssertion>
+    <AnnotationAssertion><AnnotationProperty abbreviatedIRI="rdfs:label"/><IRI>#HighPriorityTicket</IRI><Literal xml:lang="en">High Priority Ticket</Literal></AnnotationAssertion>
+    <AnnotationAssertion><AnnotationProperty abbreviatedIRI="rdfs:comment"/><IRI>#HighPriorityTicket</IRI><Literal xml:lang="en">Defined class: a ticket whose hasPriority is Priority_High (filled in by the SWRL rules).</Literal></AnnotationAssertion>
+    <AnnotationAssertion><AnnotationProperty abbreviatedIRI="rdfs:label"/><IRI>#MediumPriorityTicket</IRI><Literal xml:lang="en">Medium Priority Ticket</Literal></AnnotationAssertion>
+    <AnnotationAssertion><AnnotationProperty abbreviatedIRI="rdfs:comment"/><IRI>#MediumPriorityTicket</IRI><Literal xml:lang="en">Defined class: a ticket whose hasPriority is Priority_Medium (filled in by the SWRL rules).</Literal></AnnotationAssertion>
+    <AnnotationAssertion><AnnotationProperty abbreviatedIRI="rdfs:label"/><IRI>#LowPriorityTicket</IRI><Literal xml:lang="en">Low Priority Ticket</Literal></AnnotationAssertion>
+    <AnnotationAssertion><AnnotationProperty abbreviatedIRI="rdfs:comment"/><IRI>#LowPriorityTicket</IRI><Literal xml:lang="en">Defined class: a ticket whose hasPriority is Priority_Low (filled in by the SWRL rules).</Literal></AnnotationAssertion>
+    <AnnotationAssertion><AnnotationProperty abbreviatedIRI="rdfs:label"/><IRI>#HardwareIssueTicket</IRI><Literal xml:lang="en">Hardware Issue Ticket</Literal></AnnotationAssertion>
+    <AnnotationAssertion><AnnotationProperty abbreviatedIRI="rdfs:comment"/><IRI>#HardwareIssueTicket</IRI><Literal xml:lang="en">Defined class: a ticket whose issue type is a hardware issue.</Literal></AnnotationAssertion>
+    <AnnotationAssertion><AnnotationProperty abbreviatedIRI="rdfs:label"/><IRI>#NetworkIssueTicket</IRI><Literal xml:lang="en">Network Issue Ticket</Literal></AnnotationAssertion>
+    <AnnotationAssertion><AnnotationProperty abbreviatedIRI="rdfs:comment"/><IRI>#NetworkIssueTicket</IRI><Literal xml:lang="en">Defined class: a ticket whose issue type is a network issue.</Literal></AnnotationAssertion>
+    <AnnotationAssertion><AnnotationProperty abbreviatedIRI="rdfs:label"/><IRI>#SoftwareIssueTicket</IRI><Literal xml:lang="en">Software Issue Ticket</Literal></AnnotationAssertion>
+    <AnnotationAssertion><AnnotationProperty abbreviatedIRI="rdfs:comment"/><IRI>#SoftwareIssueTicket</IRI><Literal xml:lang="en">Defined class: a ticket whose issue type is a software issue.</Literal></AnnotationAssertion>
+    <AnnotationAssertion><AnnotationProperty abbreviatedIRI="rdfs:label"/><IRI>#AccountIssueTicket</IRI><Literal xml:lang="en">Account Issue Ticket</Literal></AnnotationAssertion>
+    <AnnotationAssertion><AnnotationProperty abbreviatedIRI="rdfs:comment"/><IRI>#AccountIssueTicket</IRI><Literal xml:lang="en">Defined class: a ticket whose issue type is an account issue.</Literal></AnnotationAssertion>
+    <AnnotationAssertion><AnnotationProperty abbreviatedIRI="rdfs:label"/><IRI>#OpenTicket</IRI><Literal xml:lang="en">Open Ticket</Literal></AnnotationAssertion>
+    <AnnotationAssertion><AnnotationProperty abbreviatedIRI="rdfs:comment"/><IRI>#OpenTicket</IRI><Literal xml:lang="en">Defined class: a ticket whose status is Open.</Literal></AnnotationAssertion>
+    <AnnotationAssertion><AnnotationProperty abbreviatedIRI="rdfs:label"/><IRI>#ActiveTicket</IRI><Literal xml:lang="en">Active Ticket</Literal></AnnotationAssertion>
+    <AnnotationAssertion><AnnotationProperty abbreviatedIRI="rdfs:comment"/><IRI>#ActiveTicket</IRI><Literal xml:lang="en">Defined class: a ticket that is Open or In Progress.</Literal></AnnotationAssertion>
+    <AnnotationAssertion><AnnotationProperty abbreviatedIRI="rdfs:label"/><IRI>#assignedTo</IRI><Literal xml:lang="en">assigned To</Literal></AnnotationAssertion>
+    <AnnotationAssertion><AnnotationProperty abbreviatedIRI="rdfs:comment"/><IRI>#assignedTo</IRI><Literal xml:lang="en">Links a ticket to the team responsible for it. Inferred from hasAffectedService and isSupportedBy.</Literal></AnnotationAssertion>
+    <AnnotationAssertion><AnnotationProperty abbreviatedIRI="rdfs:label"/><IRI>#hasAffectedService</IRI><Literal xml:lang="en">has Affected Service</Literal></AnnotationAssertion>
+    <AnnotationAssertion><AnnotationProperty abbreviatedIRI="rdfs:comment"/><IRI>#hasAffectedService</IRI><Literal xml:lang="en">Links a ticket to the service that has the problem.</Literal></AnnotationAssertion>
+    <AnnotationAssertion><AnnotationProperty abbreviatedIRI="rdfs:label"/><IRI>#hasIssueType</IRI><Literal xml:lang="en">has Issue Type</Literal></AnnotationAssertion>
+    <AnnotationAssertion><AnnotationProperty abbreviatedIRI="rdfs:comment"/><IRI>#hasIssueType</IRI><Literal xml:lang="en">Links a ticket to its issue type.</Literal></AnnotationAssertion>
+    <AnnotationAssertion><AnnotationProperty abbreviatedIRI="rdfs:label"/><IRI>#hasPriority</IRI><Literal xml:lang="en">has Priority</Literal></AnnotationAssertion>
+    <AnnotationAssertion><AnnotationProperty abbreviatedIRI="rdfs:comment"/><IRI>#hasPriority</IRI><Literal xml:lang="en">Links a ticket to its priority level. Inferred by the SWRL rules from the service tier.</Literal></AnnotationAssertion>
+    <AnnotationAssertion><AnnotationProperty abbreviatedIRI="rdfs:label"/><IRI>#isSupportedBy</IRI><Literal xml:lang="en">is Supported By</Literal></AnnotationAssertion>
+    <AnnotationAssertion><AnnotationProperty abbreviatedIRI="rdfs:comment"/><IRI>#isSupportedBy</IRI><Literal xml:lang="en">Links a service to the team that supports it. Inverse of supportsService.</Literal></AnnotationAssertion>
+    <AnnotationAssertion><AnnotationProperty abbreviatedIRI="rdfs:label"/><IRI>#reportedBy</IRI><Literal xml:lang="en">reported By</Literal></AnnotationAssertion>
+    <AnnotationAssertion><AnnotationProperty abbreviatedIRI="rdfs:comment"/><IRI>#reportedBy</IRI><Literal xml:lang="en">Links a ticket to the user who reported it.</Literal></AnnotationAssertion>
+    <AnnotationAssertion><AnnotationProperty abbreviatedIRI="rdfs:label"/><IRI>#supportsService</IRI><Literal xml:lang="en">supports Service</Literal></AnnotationAssertion>
+    <AnnotationAssertion><AnnotationProperty abbreviatedIRI="rdfs:comment"/><IRI>#supportsService</IRI><Literal xml:lang="en">Links a support team to a service it supports.</Literal></AnnotationAssertion>
+    <AnnotationAssertion><AnnotationProperty abbreviatedIRI="rdfs:label"/><IRI>#issueDescription</IRI><Literal xml:lang="en">issue Description</Literal></AnnotationAssertion>
+    <AnnotationAssertion><AnnotationProperty abbreviatedIRI="rdfs:comment"/><IRI>#issueDescription</IRI><Literal xml:lang="en">Free text description of the problem.</Literal></AnnotationAssertion>
+    <AnnotationAssertion><AnnotationProperty abbreviatedIRI="rdfs:label"/><IRI>#ticketID</IRI><Literal xml:lang="en">ticket ID</Literal></AnnotationAssertion>
+    <AnnotationAssertion><AnnotationProperty abbreviatedIRI="rdfs:comment"/><IRI>#ticketID</IRI><Literal xml:lang="en">Numeric ID of a ticket. It is a key for Ticket, so two named tickets with the same ID are the same ticket.</Literal></AnnotationAssertion>
+    <AnnotationAssertion><AnnotationProperty abbreviatedIRI="rdfs:label"/><IRI>#ticketStatus</IRI><Literal xml:lang="en">ticket Status</Literal></AnnotationAssertion>
+    <AnnotationAssertion><AnnotationProperty abbreviatedIRI="rdfs:comment"/><IRI>#ticketStatus</IRI><Literal xml:lang="en">Status of a ticket: Open, In Progress, Resolved or Closed.</Literal></AnnotationAssertion>
+    <AnnotationAssertion><AnnotationProperty abbreviatedIRI="rdfs:label"/><IRI>#userName</IRI><Literal xml:lang="en">user Name</Literal></AnnotationAssertion>
+    <AnnotationAssertion><AnnotationProperty abbreviatedIRI="rdfs:comment"/><IRI>#userName</IRI><Literal xml:lang="en">Display name of a user.</Literal></AnnotationAssertion>
+    <AnnotationAssertion><AnnotationProperty abbreviatedIRI="rdfs:label"/><IRI>#Account_Team</IRI><Literal xml:lang="en">Account Team</Literal></AnnotationAssertion>
+    <AnnotationAssertion><AnnotationProperty abbreviatedIRI="rdfs:label"/><IRI>#Hardware_Team</IRI><Literal xml:lang="en">Hardware Team</Literal></AnnotationAssertion>
+    <AnnotationAssertion><AnnotationProperty abbreviatedIRI="rdfs:label"/><IRI>#Network_Team</IRI><Literal xml:lang="en">Network Team</Literal></AnnotationAssertion>
+    <AnnotationAssertion><AnnotationProperty abbreviatedIRI="rdfs:label"/><IRI>#Software_Team</IRI><Literal xml:lang="en">Software Team</Literal></AnnotationAssertion>
+    <AnnotationAssertion><AnnotationProperty abbreviatedIRI="rdfs:label"/><IRI>#Email_Service</IRI><Literal xml:lang="en">Email Service</Literal></AnnotationAssertion>
+    <AnnotationAssertion><AnnotationProperty abbreviatedIRI="rdfs:label"/><IRI>#Network_Service</IRI><Literal xml:lang="en">Network Service</Literal></AnnotationAssertion>
+    <AnnotationAssertion><AnnotationProperty abbreviatedIRI="rdfs:label"/><IRI>#Printing_Service</IRI><Literal xml:lang="en">Printing Service</Literal></AnnotationAssertion>
+    <AnnotationAssertion><AnnotationProperty abbreviatedIRI="rdfs:label"/><IRI>#Portal_Service</IRI><Literal xml:lang="en">Portal Service</Literal></AnnotationAssertion>
+    <AnnotationAssertion><AnnotationProperty abbreviatedIRI="rdfs:label"/><IRI>#LMS_Service</IRI><Literal xml:lang="en">LMS Service</Literal></AnnotationAssertion>
+    <AnnotationAssertion><AnnotationProperty abbreviatedIRI="rdfs:label"/><IRI>#WiFi_Issue</IRI><Literal xml:lang="en">WiFi Issue</Literal></AnnotationAssertion>
+    <AnnotationAssertion><AnnotationProperty abbreviatedIRI="rdfs:label"/><IRI>#Printer_Issue</IRI><Literal xml:lang="en">Printer Issue</Literal></AnnotationAssertion>
+    <AnnotationAssertion><AnnotationProperty abbreviatedIRI="rdfs:label"/><IRI>#Software_Error</IRI><Literal xml:lang="en">Software Error</Literal></AnnotationAssertion>
+    <AnnotationAssertion><AnnotationProperty abbreviatedIRI="rdfs:label"/><IRI>#Email_Login_Issue</IRI><Literal xml:lang="en">Email Login Issue</Literal></AnnotationAssertion>
+    <AnnotationAssertion><AnnotationProperty abbreviatedIRI="rdfs:label"/><IRI>#Student_01</IRI><Literal xml:lang="en">Student 01</Literal></AnnotationAssertion>
+    <AnnotationAssertion><AnnotationProperty abbreviatedIRI="rdfs:label"/><IRI>#Staff_01</IRI><Literal xml:lang="en">Staff 01</Literal></AnnotationAssertion>
+    <AnnotationAssertion><AnnotationProperty abbreviatedIRI="rdfs:label"/><IRI>#Ticket_101</IRI><Literal xml:lang="en">Ticket 101</Literal></AnnotationAssertion>
+    <AnnotationAssertion><AnnotationProperty abbreviatedIRI="rdfs:label"/><IRI>#Ticket_102</IRI><Literal xml:lang="en">Ticket 102</Literal></AnnotationAssertion>
+    <AnnotationAssertion><AnnotationProperty abbreviatedIRI="rdfs:label"/><IRI>#Ticket_103</IRI><Literal xml:lang="en">Ticket 103</Literal></AnnotationAssertion>
+    <AnnotationAssertion><AnnotationProperty abbreviatedIRI="rdfs:label"/><IRI>#Priority_High</IRI><Literal xml:lang="en">Priority High</Literal></AnnotationAssertion>
+    <AnnotationAssertion><AnnotationProperty abbreviatedIRI="rdfs:label"/><IRI>#Priority_Medium</IRI><Literal xml:lang="en">Priority Medium</Literal></AnnotationAssertion>
+    <AnnotationAssertion><AnnotationProperty abbreviatedIRI="rdfs:label"/><IRI>#Priority_Low</IRI><Literal xml:lang="en">Priority Low</Literal></AnnotationAssertion>
+    <SubClassOf><Class IRI="#HardwareIssue"/><Class IRI="#Issue"/></SubClassOf>
+    <SubClassOf><Class IRI="#NetworkIssue"/><Class IRI="#Issue"/></SubClassOf>
+    <SubClassOf><Class IRI="#SoftwareIssue"/><Class IRI="#Issue"/></SubClassOf>
+    <SubClassOf><Class IRI="#AccountIssue"/><Class IRI="#Issue"/></SubClassOf>
+    <SubClassOf><Class IRI="#HardwareTeam"/><Class IRI="#SupportTeam"/></SubClassOf>
+    <SubClassOf><Class IRI="#NetworkTeam"/><Class IRI="#SupportTeam"/></SubClassOf>
+    <SubClassOf><Class IRI="#SoftwareTeam"/><Class IRI="#SupportTeam"/></SubClassOf>
+    <SubClassOf><Class IRI="#AccountTeam"/><Class IRI="#SupportTeam"/></SubClassOf>
+    <SubClassOf><Class IRI="#EmailService"/><Class IRI="#Service"/></SubClassOf>
+    <SubClassOf><Class IRI="#NetworkService"/><Class IRI="#Service"/></SubClassOf>
+    <SubClassOf><Class IRI="#PrintingService"/><Class IRI="#Service"/></SubClassOf>
+    <SubClassOf><Class IRI="#StudentPortalService"/><Class IRI="#Service"/></SubClassOf>
+    <SubClassOf><Class IRI="#LMSService"/><Class IRI="#Service"/></SubClassOf>
+    <SubClassOf><Class IRI="#CriticalService"/><Class IRI="#Service"/></SubClassOf>
+    <SubClassOf><Class IRI="#ImportantService"/><Class IRI="#Service"/></SubClassOf>
+    <SubClassOf><Class IRI="#StandardService"/><Class IRI="#Service"/></SubClassOf>
+    <SubClassOf><Class IRI="#Student"/><Class IRI="#User"/></SubClassOf>
+    <SubClassOf><Class IRI="#Staff"/><Class IRI="#User"/></SubClassOf>
+    <EquivalentClasses><Class IRI="#NetworkTicket"/><ObjectIntersectionOf><Class IRI="#Ticket"/><ObjectSomeValuesFrom><ObjectProperty IRI="#hasAffectedService"/><Class IRI="#NetworkService"/></ObjectSomeValuesFrom></ObjectIntersectionOf></EquivalentClasses>
+    <EquivalentClasses><Class IRI="#PrintingTicket"/><ObjectIntersectionOf><Class IRI="#Ticket"/><ObjectSomeValuesFrom><ObjectProperty IRI="#hasAffectedService"/><Class IRI="#PrintingService"/></ObjectSomeValuesFrom></ObjectIntersectionOf></EquivalentClasses>
+    <EquivalentClasses><Class IRI="#LMSTicket"/><ObjectIntersectionOf><Class IRI="#Ticket"/><ObjectSomeValuesFrom><ObjectProperty IRI="#hasAffectedService"/><Class IRI="#LMSService"/></ObjectSomeValuesFrom></ObjectIntersectionOf></EquivalentClasses>
+    <EquivalentClasses><Class IRI="#EmailTicket"/><ObjectIntersectionOf><Class IRI="#Ticket"/><ObjectSomeValuesFrom><ObjectProperty IRI="#hasAffectedService"/><Class IRI="#EmailService"/></ObjectSomeValuesFrom></ObjectIntersectionOf></EquivalentClasses>
+    <EquivalentClasses><Class IRI="#PortalTicket"/><ObjectIntersectionOf><Class IRI="#Ticket"/><ObjectSomeValuesFrom><ObjectProperty IRI="#hasAffectedService"/><Class IRI="#StudentPortalService"/></ObjectSomeValuesFrom></ObjectIntersectionOf></EquivalentClasses>
+    <EquivalentClasses><Class IRI="#AssignedTicket"/><ObjectIntersectionOf><Class IRI="#Ticket"/><ObjectSomeValuesFrom><ObjectProperty IRI="#assignedTo"/><Class IRI="#SupportTeam"/></ObjectSomeValuesFrom></ObjectIntersectionOf></EquivalentClasses>
+    <EquivalentClasses><Class IRI="#StudentTicket"/><ObjectIntersectionOf><Class IRI="#Ticket"/><ObjectSomeValuesFrom><ObjectProperty IRI="#reportedBy"/><Class IRI="#Student"/></ObjectSomeValuesFrom></ObjectIntersectionOf></EquivalentClasses>
+    <EquivalentClasses><Class IRI="#StaffTicket"/><ObjectIntersectionOf><Class IRI="#Ticket"/><ObjectSomeValuesFrom><ObjectProperty IRI="#reportedBy"/><Class IRI="#Staff"/></ObjectSomeValuesFrom></ObjectIntersectionOf></EquivalentClasses>
+    <EquivalentClasses><Class IRI="#NetworkTeamTicket"/><ObjectIntersectionOf><Class IRI="#Ticket"/><ObjectHasValue><ObjectProperty IRI="#assignedTo"/><NamedIndividual IRI="#Network_Team"/></ObjectHasValue></ObjectIntersectionOf></EquivalentClasses>
+    <EquivalentClasses><Class IRI="#HardwareTeamTicket"/><ObjectIntersectionOf><Class IRI="#Ticket"/><ObjectHasValue><ObjectProperty IRI="#assignedTo"/><NamedIndividual IRI="#Hardware_Team"/></ObjectHasValue></ObjectIntersectionOf></EquivalentClasses>
+    <EquivalentClasses><Class IRI="#SoftwareTeamTicket"/><ObjectIntersectionOf><Class IRI="#Ticket"/><ObjectHasValue><ObjectProperty IRI="#assignedTo"/><NamedIndividual IRI="#Software_Team"/></ObjectHasValue></ObjectIntersectionOf></EquivalentClasses>
+    <EquivalentClasses><Class IRI="#AccountTeamTicket"/><ObjectIntersectionOf><Class IRI="#Ticket"/><ObjectHasValue><ObjectProperty IRI="#assignedTo"/><NamedIndividual IRI="#Account_Team"/></ObjectHasValue></ObjectIntersectionOf></EquivalentClasses>
+    <EquivalentClasses><Class IRI="#HighPriorityTicket"/><ObjectIntersectionOf><Class IRI="#Ticket"/><ObjectHasValue><ObjectProperty IRI="#hasPriority"/><NamedIndividual IRI="#Priority_High"/></ObjectHasValue></ObjectIntersectionOf></EquivalentClasses>
+    <EquivalentClasses><Class IRI="#MediumPriorityTicket"/><ObjectIntersectionOf><Class IRI="#Ticket"/><ObjectHasValue><ObjectProperty IRI="#hasPriority"/><NamedIndividual IRI="#Priority_Medium"/></ObjectHasValue></ObjectIntersectionOf></EquivalentClasses>
+    <EquivalentClasses><Class IRI="#LowPriorityTicket"/><ObjectIntersectionOf><Class IRI="#Ticket"/><ObjectHasValue><ObjectProperty IRI="#hasPriority"/><NamedIndividual IRI="#Priority_Low"/></ObjectHasValue></ObjectIntersectionOf></EquivalentClasses>
+    <EquivalentClasses><Class IRI="#HardwareIssueTicket"/><ObjectIntersectionOf><Class IRI="#Ticket"/><ObjectSomeValuesFrom><ObjectProperty IRI="#hasIssueType"/><Class IRI="#HardwareIssue"/></ObjectSomeValuesFrom></ObjectIntersectionOf></EquivalentClasses>
+    <EquivalentClasses><Class IRI="#NetworkIssueTicket"/><ObjectIntersectionOf><Class IRI="#Ticket"/><ObjectSomeValuesFrom><ObjectProperty IRI="#hasIssueType"/><Class IRI="#NetworkIssue"/></ObjectSomeValuesFrom></ObjectIntersectionOf></EquivalentClasses>
+    <EquivalentClasses><Class IRI="#SoftwareIssueTicket"/><ObjectIntersectionOf><Class IRI="#Ticket"/><ObjectSomeValuesFrom><ObjectProperty IRI="#hasIssueType"/><Class IRI="#SoftwareIssue"/></ObjectSomeValuesFrom></ObjectIntersectionOf></EquivalentClasses>
+    <EquivalentClasses><Class IRI="#AccountIssueTicket"/><ObjectIntersectionOf><Class IRI="#Ticket"/><ObjectSomeValuesFrom><ObjectProperty IRI="#hasIssueType"/><Class IRI="#AccountIssue"/></ObjectSomeValuesFrom></ObjectIntersectionOf></EquivalentClasses>
+    <EquivalentClasses><Class IRI="#OpenTicket"/><ObjectIntersectionOf><Class IRI="#Ticket"/><DataHasValue><DataProperty IRI="#ticketStatus"/><Literal>Open</Literal></DataHasValue></ObjectIntersectionOf></EquivalentClasses>
+    <EquivalentClasses><Class IRI="#ActiveTicket"/><ObjectIntersectionOf><Class IRI="#Ticket"/><ObjectUnionOf><DataHasValue><DataProperty IRI="#ticketStatus"/><Literal>Open</Literal></DataHasValue><DataHasValue><DataProperty IRI="#ticketStatus"/><Literal>In Progress</Literal></DataHasValue></ObjectUnionOf></ObjectIntersectionOf></EquivalentClasses>
+    <DisjointClasses><Class IRI="#HardwareIssue"/><Class IRI="#NetworkIssue"/><Class IRI="#SoftwareIssue"/><Class IRI="#AccountIssue"/></DisjointClasses>
+    <DisjointClasses><Class IRI="#HardwareTeam"/><Class IRI="#NetworkTeam"/><Class IRI="#SoftwareTeam"/><Class IRI="#AccountTeam"/></DisjointClasses>
+    <DisjointClasses><Class IRI="#EmailService"/><Class IRI="#NetworkService"/><Class IRI="#PrintingService"/><Class IRI="#StudentPortalService"/><Class IRI="#LMSService"/></DisjointClasses>
+    <DisjointClasses><Class IRI="#CriticalService"/><Class IRI="#ImportantService"/><Class IRI="#StandardService"/></DisjointClasses>
+    <DisjointClasses><Class IRI="#Student"/><Class IRI="#Staff"/></DisjointClasses>
+    <DisjointClasses><Class IRI="#Issue"/><Class IRI="#Service"/><Class IRI="#SupportTeam"/><Class IRI="#User"/><Class IRI="#Ticket"/><Class IRI="#Priority"/></DisjointClasses>
+    <DifferentIndividuals><NamedIndividual IRI="#Priority_High"/><NamedIndividual IRI="#Priority_Medium"/><NamedIndividual IRI="#Priority_Low"/></DifferentIndividuals>
+    <SubClassOf><Class IRI="#Ticket"/><ObjectExactCardinality cardinality="1"><ObjectProperty IRI="#hasIssueType"/><Class IRI="#Issue"/></ObjectExactCardinality></SubClassOf>
+    <SubClassOf><Class IRI="#Ticket"/><ObjectExactCardinality cardinality="1"><ObjectProperty IRI="#reportedBy"/><Class IRI="#User"/></ObjectExactCardinality></SubClassOf>
+    <SubClassOf><Class IRI="#Ticket"/><ObjectExactCardinality cardinality="1"><ObjectProperty IRI="#hasAffectedService"/><Class IRI="#Service"/></ObjectExactCardinality></SubClassOf>
+    <SubClassOf><Class IRI="#Ticket"/><ObjectExactCardinality cardinality="1"><ObjectProperty IRI="#hasPriority"/><Class IRI="#Priority"/></ObjectExactCardinality></SubClassOf>
+    <SubClassOf><Class IRI="#Ticket"/><DataExactCardinality cardinality="1"><DataProperty IRI="#ticketID"/></DataExactCardinality></SubClassOf>
+    <SubClassOf><Class IRI="#Ticket"/><DataExactCardinality cardinality="1"><DataProperty IRI="#ticketStatus"/></DataExactCardinality></SubClassOf>
+    <SubClassOf><Class IRI="#Ticket"/><DataExactCardinality cardinality="1"><DataProperty IRI="#issueDescription"/></DataExactCardinality></SubClassOf>
+    <ClassAssertion><Class IRI="#AccountTeam"/><NamedIndividual IRI="#Account_Team"/></ClassAssertion>
+    <ClassAssertion><Class IRI="#HardwareTeam"/><NamedIndividual IRI="#Hardware_Team"/></ClassAssertion>
+    <ClassAssertion><Class IRI="#NetworkTeam"/><NamedIndividual IRI="#Network_Team"/></ClassAssertion>
+    <ClassAssertion><Class IRI="#SoftwareTeam"/><NamedIndividual IRI="#Software_Team"/></ClassAssertion>
+    <ClassAssertion><Class IRI="#EmailService"/><NamedIndividual IRI="#Email_Service"/></ClassAssertion>
+    <ClassAssertion><Class IRI="#NetworkService"/><NamedIndividual IRI="#Network_Service"/></ClassAssertion>
+    <ClassAssertion><Class IRI="#PrintingService"/><NamedIndividual IRI="#Printing_Service"/></ClassAssertion>
+    <ClassAssertion><Class IRI="#StudentPortalService"/><NamedIndividual IRI="#Portal_Service"/></ClassAssertion>
+    <ClassAssertion><Class IRI="#LMSService"/><NamedIndividual IRI="#LMS_Service"/></ClassAssertion>
+    <ClassAssertion><Class IRI="#NetworkIssue"/><NamedIndividual IRI="#WiFi_Issue"/></ClassAssertion>
+    <ClassAssertion><Class IRI="#HardwareIssue"/><NamedIndividual IRI="#Printer_Issue"/></ClassAssertion>
+    <ClassAssertion><Class IRI="#SoftwareIssue"/><NamedIndividual IRI="#Software_Error"/></ClassAssertion>
+    <ClassAssertion><Class IRI="#AccountIssue"/><NamedIndividual IRI="#Email_Login_Issue"/></ClassAssertion>
+    <ClassAssertion><Class IRI="#Student"/><NamedIndividual IRI="#Student_01"/></ClassAssertion>
+    <ClassAssertion><Class IRI="#Staff"/><NamedIndividual IRI="#Staff_01"/></ClassAssertion>
+    <ClassAssertion><Class IRI="#Ticket"/><NamedIndividual IRI="#Ticket_101"/></ClassAssertion>
+    <ClassAssertion><Class IRI="#Ticket"/><NamedIndividual IRI="#Ticket_102"/></ClassAssertion>
+    <ClassAssertion><Class IRI="#Ticket"/><NamedIndividual IRI="#Ticket_103"/></ClassAssertion>
+    <ClassAssertion><Class IRI="#Priority"/><NamedIndividual IRI="#Priority_High"/></ClassAssertion>
+    <ClassAssertion><Class IRI="#Priority"/><NamedIndividual IRI="#Priority_Medium"/></ClassAssertion>
+    <ClassAssertion><Class IRI="#Priority"/><NamedIndividual IRI="#Priority_Low"/></ClassAssertion>
+    <ClassAssertion><Class IRI="#CriticalService"/><NamedIndividual IRI="#Network_Service"/></ClassAssertion>
+    <ClassAssertion><Class IRI="#CriticalService"/><NamedIndividual IRI="#Portal_Service"/></ClassAssertion>
+    <ClassAssertion><Class IRI="#ImportantService"/><NamedIndividual IRI="#LMS_Service"/></ClassAssertion>
+    <ClassAssertion><Class IRI="#ImportantService"/><NamedIndividual IRI="#Email_Service"/></ClassAssertion>
+    <ClassAssertion><Class IRI="#StandardService"/><NamedIndividual IRI="#Printing_Service"/></ClassAssertion>
+    <ObjectPropertyAssertion><ObjectProperty IRI="#supportsService"/><NamedIndividual IRI="#Account_Team"/><NamedIndividual IRI="#Portal_Service"/></ObjectPropertyAssertion>
+    <ObjectPropertyAssertion><ObjectProperty IRI="#supportsService"/><NamedIndividual IRI="#Account_Team"/><NamedIndividual IRI="#Email_Service"/></ObjectPropertyAssertion>
+    <ObjectPropertyAssertion><ObjectProperty IRI="#supportsService"/><NamedIndividual IRI="#Network_Team"/><NamedIndividual IRI="#Network_Service"/></ObjectPropertyAssertion>
+    <ObjectPropertyAssertion><ObjectProperty IRI="#supportsService"/><NamedIndividual IRI="#Hardware_Team"/><NamedIndividual IRI="#Printing_Service"/></ObjectPropertyAssertion>
+    <ObjectPropertyAssertion><ObjectProperty IRI="#supportsService"/><NamedIndividual IRI="#Software_Team"/><NamedIndividual IRI="#LMS_Service"/></ObjectPropertyAssertion>
+    <ObjectPropertyAssertion><ObjectProperty IRI="#hasAffectedService"/><NamedIndividual IRI="#Ticket_101"/><NamedIndividual IRI="#Network_Service"/></ObjectPropertyAssertion>
+    <ObjectPropertyAssertion><ObjectProperty IRI="#hasIssueType"/><NamedIndividual IRI="#Ticket_101"/><NamedIndividual IRI="#WiFi_Issue"/></ObjectPropertyAssertion>
+    <ObjectPropertyAssertion><ObjectProperty IRI="#reportedBy"/><NamedIndividual IRI="#Ticket_101"/><NamedIndividual IRI="#Student_01"/></ObjectPropertyAssertion>
+    <DataPropertyAssertion><DataProperty IRI="#issueDescription"/><NamedIndividual IRI="#Ticket_101"/><Literal>WiFi connection problem</Literal></DataPropertyAssertion>
+    <DataPropertyAssertion><DataProperty IRI="#ticketID"/><NamedIndividual IRI="#Ticket_101"/><Literal datatypeIRI="http://www.w3.org/2001/XMLSchema#integer">101</Literal></DataPropertyAssertion>
+    <DataPropertyAssertion><DataProperty IRI="#ticketStatus"/><NamedIndividual IRI="#Ticket_101"/><Literal>Open</Literal></DataPropertyAssertion>
+    <ObjectPropertyAssertion><ObjectProperty IRI="#hasAffectedService"/><NamedIndividual IRI="#Ticket_102"/><NamedIndividual IRI="#Printing_Service"/></ObjectPropertyAssertion>
+    <ObjectPropertyAssertion><ObjectProperty IRI="#hasIssueType"/><NamedIndividual IRI="#Ticket_102"/><NamedIndividual IRI="#Printer_Issue"/></ObjectPropertyAssertion>
+    <ObjectPropertyAssertion><ObjectProperty IRI="#reportedBy"/><NamedIndividual IRI="#Ticket_102"/><NamedIndividual IRI="#Staff_01"/></ObjectPropertyAssertion>
+    <DataPropertyAssertion><DataProperty IRI="#issueDescription"/><NamedIndividual IRI="#Ticket_102"/><Literal>Printer not working</Literal></DataPropertyAssertion>
+    <DataPropertyAssertion><DataProperty IRI="#ticketID"/><NamedIndividual IRI="#Ticket_102"/><Literal datatypeIRI="http://www.w3.org/2001/XMLSchema#integer">102</Literal></DataPropertyAssertion>
+    <DataPropertyAssertion><DataProperty IRI="#ticketStatus"/><NamedIndividual IRI="#Ticket_102"/><Literal>Open</Literal></DataPropertyAssertion>
+    <ObjectPropertyAssertion><ObjectProperty IRI="#hasAffectedService"/><NamedIndividual IRI="#Ticket_103"/><NamedIndividual IRI="#LMS_Service"/></ObjectPropertyAssertion>
+    <ObjectPropertyAssertion><ObjectProperty IRI="#hasIssueType"/><NamedIndividual IRI="#Ticket_103"/><NamedIndividual IRI="#Software_Error"/></ObjectPropertyAssertion>
+    <ObjectPropertyAssertion><ObjectProperty IRI="#reportedBy"/><NamedIndividual IRI="#Ticket_103"/><NamedIndividual IRI="#Student_01"/></ObjectPropertyAssertion>
+    <DataPropertyAssertion><DataProperty IRI="#issueDescription"/><NamedIndividual IRI="#Ticket_103"/><Literal>Cannot open course page in LMS</Literal></DataPropertyAssertion>
+    <DataPropertyAssertion><DataProperty IRI="#ticketID"/><NamedIndividual IRI="#Ticket_103"/><Literal datatypeIRI="http://www.w3.org/2001/XMLSchema#integer">103</Literal></DataPropertyAssertion>
+    <DataPropertyAssertion><DataProperty IRI="#ticketStatus"/><NamedIndividual IRI="#Ticket_103"/><Literal>Open</Literal></DataPropertyAssertion>
+    <DataPropertyAssertion><DataProperty IRI="#userName"/><NamedIndividual IRI="#Staff_01"/><Literal>Staff One</Literal></DataPropertyAssertion>
+    <DataPropertyAssertion><DataProperty IRI="#userName"/><NamedIndividual IRI="#Student_01"/><Literal>Student One</Literal></DataPropertyAssertion>
+    <InverseObjectProperties><ObjectProperty IRI="#isSupportedBy"/><ObjectProperty IRI="#supportsService"/></InverseObjectProperties>
+    <FunctionalObjectProperty><ObjectProperty IRI="#hasPriority"/></FunctionalObjectProperty>
+    <ObjectPropertyDomain><ObjectProperty IRI="#assignedTo"/><Class IRI="#Ticket"/></ObjectPropertyDomain>
+    <ObjectPropertyRange><ObjectProperty IRI="#assignedTo"/><Class IRI="#SupportTeam"/></ObjectPropertyRange>
+    <ObjectPropertyDomain><ObjectProperty IRI="#hasAffectedService"/><Class IRI="#Ticket"/></ObjectPropertyDomain>
+    <ObjectPropertyRange><ObjectProperty IRI="#hasAffectedService"/><Class IRI="#Service"/></ObjectPropertyRange>
+    <ObjectPropertyDomain><ObjectProperty IRI="#hasIssueType"/><Class IRI="#Ticket"/></ObjectPropertyDomain>
+    <ObjectPropertyRange><ObjectProperty IRI="#hasIssueType"/><Class IRI="#Issue"/></ObjectPropertyRange>
+    <ObjectPropertyDomain><ObjectProperty IRI="#hasPriority"/><Class IRI="#Ticket"/></ObjectPropertyDomain>
+    <ObjectPropertyRange><ObjectProperty IRI="#hasPriority"/><Class IRI="#Priority"/></ObjectPropertyRange>
+    <ObjectPropertyDomain><ObjectProperty IRI="#isSupportedBy"/><Class IRI="#Service"/></ObjectPropertyDomain>
+    <ObjectPropertyRange><ObjectProperty IRI="#isSupportedBy"/><Class IRI="#SupportTeam"/></ObjectPropertyRange>
+    <ObjectPropertyDomain><ObjectProperty IRI="#reportedBy"/><Class IRI="#Ticket"/></ObjectPropertyDomain>
+    <ObjectPropertyRange><ObjectProperty IRI="#reportedBy"/><Class IRI="#User"/></ObjectPropertyRange>
+    <ObjectPropertyDomain><ObjectProperty IRI="#supportsService"/><Class IRI="#SupportTeam"/></ObjectPropertyDomain>
+    <ObjectPropertyRange><ObjectProperty IRI="#supportsService"/><Class IRI="#Service"/></ObjectPropertyRange>
+    <SubObjectPropertyOf><ObjectPropertyChain><ObjectProperty IRI="#hasAffectedService"/><ObjectProperty IRI="#isSupportedBy"/></ObjectPropertyChain><ObjectProperty IRI="#assignedTo"/></SubObjectPropertyOf>
+    <DataPropertyDomain><DataProperty IRI="#issueDescription"/><Class IRI="#Ticket"/></DataPropertyDomain>
+    <DataPropertyRange><DataProperty IRI="#issueDescription"/><Datatype abbreviatedIRI="xsd:string"/></DataPropertyRange>
+    <DataPropertyDomain><DataProperty IRI="#ticketID"/><Class IRI="#Ticket"/></DataPropertyDomain>
+    <DataPropertyRange><DataProperty IRI="#ticketID"/><Datatype abbreviatedIRI="xsd:integer"/></DataPropertyRange>
+    <DataPropertyDomain><DataProperty IRI="#userName"/><Class IRI="#User"/></DataPropertyDomain>
+    <DataPropertyRange><DataProperty IRI="#userName"/><Datatype abbreviatedIRI="xsd:string"/></DataPropertyRange>
+    <DataPropertyDomain><DataProperty IRI="#ticketStatus"/><Class IRI="#Ticket"/></DataPropertyDomain>
+    <DataPropertyRange><DataProperty IRI="#ticketStatus"/><DataOneOf><Literal>Open</Literal><Literal>In Progress</Literal><Literal>Resolved</Literal><Literal>Closed</Literal></DataOneOf></DataPropertyRange>
+    <FunctionalDataProperty><DataProperty IRI="#ticketID"/></FunctionalDataProperty>
+    <HasKey><Class IRI="#Ticket"/><DataProperty IRI="#ticketID"/></HasKey>
+    <FunctionalDataProperty><DataProperty IRI="#ticketStatus"/></FunctionalDataProperty>
+    <DLSafeRule>
+        <Annotation><AnnotationProperty abbreviatedIRI="rdfs:label"/><Literal>Rule_HighPriority</Literal></Annotation>
+        <Annotation><AnnotationProperty abbreviatedIRI="rdfs:comment"/><Literal>Ticket(?t) and hasAffectedService(?t,?s) and CriticalService(?s) implies hasPriority(?t,Priority_High)</Literal></Annotation>
+        <Body><ClassAtom><Class IRI="#Ticket"/><Variable IRI="urn:swrl#t"/></ClassAtom><ObjectPropertyAtom><ObjectProperty IRI="#hasAffectedService"/><Variable IRI="urn:swrl#t"/><Variable IRI="urn:swrl#s"/></ObjectPropertyAtom><ClassAtom><Class IRI="#CriticalService"/><Variable IRI="urn:swrl#s"/></ClassAtom></Body>
+        <Head><ObjectPropertyAtom><ObjectProperty IRI="#hasPriority"/><Variable IRI="urn:swrl#t"/><NamedIndividual IRI="#Priority_High"/></ObjectPropertyAtom></Head>
+    </DLSafeRule>
+    <DLSafeRule>
+        <Annotation><AnnotationProperty abbreviatedIRI="rdfs:label"/><Literal>Rule_MediumPriority</Literal></Annotation>
+        <Annotation><AnnotationProperty abbreviatedIRI="rdfs:comment"/><Literal>Ticket(?t) and hasAffectedService(?t,?s) and ImportantService(?s) implies hasPriority(?t,Priority_Medium)</Literal></Annotation>
+        <Body><ClassAtom><Class IRI="#Ticket"/><Variable IRI="urn:swrl#t"/></ClassAtom><ObjectPropertyAtom><ObjectProperty IRI="#hasAffectedService"/><Variable IRI="urn:swrl#t"/><Variable IRI="urn:swrl#s"/></ObjectPropertyAtom><ClassAtom><Class IRI="#ImportantService"/><Variable IRI="urn:swrl#s"/></ClassAtom></Body>
+        <Head><ObjectPropertyAtom><ObjectProperty IRI="#hasPriority"/><Variable IRI="urn:swrl#t"/><NamedIndividual IRI="#Priority_Medium"/></ObjectPropertyAtom></Head>
+    </DLSafeRule>
+    <DLSafeRule>
+        <Annotation><AnnotationProperty abbreviatedIRI="rdfs:label"/><Literal>Rule_LowPriority</Literal></Annotation>
+        <Annotation><AnnotationProperty abbreviatedIRI="rdfs:comment"/><Literal>Ticket(?t) and hasAffectedService(?t,?s) and StandardService(?s) implies hasPriority(?t,Priority_Low)</Literal></Annotation>
+        <Body><ClassAtom><Class IRI="#Ticket"/><Variable IRI="urn:swrl#t"/></ClassAtom><ObjectPropertyAtom><ObjectProperty IRI="#hasAffectedService"/><Variable IRI="urn:swrl#t"/><Variable IRI="urn:swrl#s"/></ObjectPropertyAtom><ClassAtom><Class IRI="#StandardService"/><Variable IRI="urn:swrl#s"/></ClassAtom></Body>
+        <Head><ObjectPropertyAtom><ObjectProperty IRI="#hasPriority"/><Variable IRI="urn:swrl#t"/><NamedIndividual IRI="#Priority_Low"/></ObjectPropertyAtom></Head>
+    </DLSafeRule>
+</Ontology>
