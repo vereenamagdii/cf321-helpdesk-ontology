@@ -1,0 +1,392 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="color-scheme" content="light">
+<title>Smart IT Help Desk</title>
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='8' fill='%23132036'/%3E%3Cpath d='M10 11 22 21' stroke='%23fff' stroke-width='1.6' opacity='.5'/%3E%3Ccircle cx='10' cy='11' r='3.2' fill='%23fff'/%3E%3Ccircle cx='22' cy='21' r='3.2' fill='%237d8cff'/%3E%3C/svg%3E">
+<link rel="stylesheet" href="{{ url_for('static', filename='style.css') }}">
+</head>
+<body>
+<div class="aurora" aria-hidden="true"><span class="b1"></span><span class="b2"></span><span class="b3"></span></div>
+<a class="skip-link" href="#main">Skip to the workspace</a>
+
+<header class="appbar">
+  <div class="appbar-inner">
+    <div class="brand">
+      <svg class="mark" viewBox="0 0 24 24" aria-hidden="true" focusable="false">
+        <path d="M6.4 6.4 17.6 17.6" />
+        <path d="M6.4 6.4 17.9 6.4" opacity=".45" />
+        <circle cx="5.4" cy="5.4" r="2.5" />
+        <circle cx="18.6" cy="18.6" r="2.5" class="mark-node-inferred" />
+        <circle cx="18.6" cy="5.4" r="1.6" opacity=".5" />
+      </svg>
+      <div class="brand-text">
+        <h1><span class="grad">Smart IT Help Desk</span></h1>
+        <p>CF321 Project 2 &middot; HermiT infers the team and the priority</p>
+      </div>
+    </div>
+    <div class="appbar-meta">
+      {% if timing %}
+      <span class="runtime" title="HermiT ran on this page load over {{ timing.count }} ticket{{ '' if timing.count == 1 else 's' }}">
+        <span class="runtime-dot" aria-hidden="true"></span>
+        HermiT &middot; {{ timing.count }} ticket{{ '' if timing.count == 1 else 's' }} &middot; {{ '%.1f'|format(timing.reason_seconds) }} s
+      </span>
+      {% else %}
+      <span class="runtime is-idle">
+        <span class="runtime-dot" aria-hidden="true"></span>
+        HermiT &middot; idle
+      </span>
+      {% endif %}
+    </div>
+  </div>
+</header>
+
+<div class="shell">
+  <aside class="rail">
+    <nav class="rail-nav" aria-label="Sections">
+      <a href="#intake" aria-current="true"><span class="rail-dot" aria-hidden="true"></span>New ticket</a>
+      <a href="#queues"><span class="rail-dot" aria-hidden="true"></span>Team queues</a>
+      <a href="#tickets"><span class="rail-dot" aria-hidden="true"></span>All tickets</a>
+    </nav>
+    <div class="rail-meta">
+      <dl>
+        <div><dt>Reasoner</dt><dd>HermiT</dd></div>
+        <div><dt>Rules</dt><dd>{{ rules|length }} SWRL</dd></div>
+        <div><dt>Ontology</dt><dd>SmartITHelpDesk.owl</dd></div>
+      </dl>
+      <p class="rail-note">The app writes four facts and the status. Team, priority and ticket classes are read back from the reasoner, never chosen here.</p>
+    </div>
+  </aside>
+
+  <main id="main">
+    <div class="layout">
+      <section id="intake" class="panel intake" aria-labelledby="intake-title">
+        <div class="panel-head">
+          <div class="panel-title">
+            <p class="eyebrow">Intake</p>
+            <h2 id="intake-title">Report an issue</h2>
+          </div>
+        </div>
+
+        <form method="post" action="{{ url_for('submit') }}" class="intake-form">
+          <div class="field">
+            <label for="f-issue">Issue type</label>
+            <select id="f-issue" name="issue_type">
+              {% for item in options.issue_types %}
+              <option value="{{ item.name }}">{{ item.label }}</option>
+              {% endfor %}
+            </select>
+          </div>
+
+          <div class="field">
+            <label for="f-service">Affected service</label>
+            <select id="f-service" name="service">
+              {% for item in options.services %}
+              <option value="{{ item.name }}">{{ item.label }} &middot; {{ item.tier_label }}</option>
+              {% endfor %}
+            </select>
+            <p class="field-hint">The service tier is what the SWRL rules read: critical gives High, important gives Medium, standard gives Low.</p>
+          </div>
+
+          <div class="field">
+            <label for="f-reporter">Reported by</label>
+            <select id="f-reporter" name="reporter">
+              {% for item in options.reporters %}
+              <option value="{{ item.name }}">{{ item.label }} &middot; {{ item.role }}</option>
+              {% endfor %}
+            </select>
+          </div>
+
+          <div class="field">
+            <label for="f-description">What happened</label>
+            <textarea id="f-description" name="description" rows="3" maxlength="300" placeholder="One or two sentences is enough" required></textarea>
+          </div>
+
+          <button class="btn btn-primary" type="submit">Submit and run HermiT</button>
+        </form>
+
+        <div class="intake-foot">
+          <p class="intake-foot-line"><span class="chip asserted sm">app</span> issue type, service, reporter, description, status</p>
+          <p class="intake-foot-line"><span class="chip inferred sm">inferred</span> team, priority, ticket classes</p>
+        </div>
+      </section>
+
+      <section id="case" class="panel case" aria-labelledby="case-title">
+        {% if error %}
+          <div class="panel-head">
+            <div class="panel-title">
+              <p class="eyebrow">Case file</p>
+              <h2 id="case-title">Reasoner error</h2>
+            </div>
+          </div>
+          <div class="alert" role="alert">{{ error }}</div>
+        {% elif result %}
+          <div class="panel-head">
+            <div class="panel-title">
+              <p class="eyebrow">Case file</p>
+              <h2 id="case-title">Ticket <span class="num">#{{ result.id }}</span></h2>
+            </div>
+            <div class="head-tags">
+              <span class="pill status-{{ result.status_key }}">{{ result.status }}</span>
+              {% if reveal %}<button type="button" class="btn btn-skip" data-skip>Skip animation</button>{% endif %}
+            </div>
+          </div>
+
+          <div class="case-body"{% if reveal %} data-reveal{% endif %}>
+            <div class="stage">
+              <article class="vteam team-{{ result.team_key }}">
+                <span class="vteam-mark" aria-hidden="true">{{ (result.team.label if result.team else '?')[0] }}</span>
+                <div class="vteam-body">
+                  <p class="v-label">Responsible team</p>
+                  <p class="v-value">
+                    <span class="v-pending" aria-hidden="true">reasoning&hellip;</span>
+                    <span class="v-real">{{ result.team.label if result.team else 'none inferred' }}</span>
+                  </p>
+                  <p class="v-meta"{% if result.team_via %} title="{{ result.team_chain }}"{% endif %}>{% if result.team_via %}via {{ result.team_via }}{% else %}no chain fired{% endif %}</p>
+                </div>
+                <span class="chip inferred">inferred</span>
+              </article>
+
+              <article class="vprio prio-{{ result.priority_key }} at-{{ result.priority_key }}">
+                <div class="vprio-head">
+                  <p class="v-label">Priority</p>
+                  <span class="chip inferred">inferred</span>
+                </div>
+                <p class="v-value v-value-sm">
+                  <span class="v-pending" aria-hidden="true">reasoning&hellip;</span>
+                  <span class="v-real">{{ result.priority.label if result.priority else 'none inferred' }}</span>
+                </p>
+                <div class="scale" role="img" aria-label="Priority scale: low, medium, high">
+                  <span class="scale-track"></span>
+                  <span class="scale-fill"></span>
+                  <span class="scale-tick tick-start" style="--p:0%">Low</span>
+                  <span class="scale-tick" style="--p:50%">Medium</span>
+                  <span class="scale-tick tick-end" style="--p:100%">High</span>
+                  <span class="scale-marker"></span>
+                </div>
+                <p class="v-meta">{% if result.priority_via %}via {{ result.priority_via }}{% else %}no rule fired{% endif %}</p>
+              </article>
+
+              <article class="vstatus">
+                <div class="vprio-head">
+                  <p class="v-label">Status</p>
+                  <span class="chip asserted">set by app</span>
+                </div>
+                <ol class="steps">
+                  {% for status in options.statuses %}
+                  <li class="step{% if status == result.status %} is-current{% endif %}" style="--i:{{ loop.index0 }}"><span class="step-dot" aria-hidden="true"></span>{{ status }}</li>
+                  {% endfor %}
+                </ol>
+                <p class="v-meta">{% if result.status_class %}{{ result.status_class.label }} inferred{% else %}no status class{% endif %}</p>
+              </article>
+            </div>
+
+            <div class="trace">
+              <div class="trace-head">
+                <p class="eyebrow">Derivation</p>
+                <p class="trace-legend">
+                  <span class="chip asserted sm">fact</span>
+                  <span class="trace-arrow" aria-hidden="true">&rarr;</span>
+                  <span class="chip axiom sm">axiom</span>
+                  <span class="trace-arrow" aria-hidden="true">&rarr;</span>
+                  <span class="chip inferred sm">inferred</span>
+                </p>
+              </div>
+
+              {% for group in result.chain.groups %}
+              <div class="trace-group">
+                <p class="trace-group-name" style="--i:{{ group.rows[0].i }}">{{ group.name }}</p>
+                <ol class="trace-rows">
+                  {% for row in group.rows %}
+                  <li class="trow kind-{{ row.kind }}{% if row.changed %} is-changed{% endif %}" style="--i:{{ row.i }}">
+                    <span class="trow-n">{{ '%02d'|format(row.n) }}</span>
+                    <span class="trow-tag">{{ row.tag }}</span>
+                    <code class="trow-expr">{{ row.text }}{% if row.text2 %}<span class="trow-head">{{ row.text2 }}</span>{% endif %}</code>
+                    {% if row.result %}<span class="trow-res">{{ row.result }}</span>{% endif %}
+                    {% if row.changed %}<span class="trow-changed">changed</span>{% endif %}
+                  </li>
+                  {% endfor %}
+                </ol>
+              </div>
+              {% endfor %}
+            </div>
+
+            <div class="block">
+              <div class="block-head">
+                <h3>Classes HermiT put this ticket in</h3>
+                <span class="count">{{ result.classes|length }}</span>
+              </div>
+              <div class="chips">
+                {% for cls in result.classes %}
+                <span class="chip class" style="--i:{{ 9 + loop.index0 }}" title="{{ cls.definition }}">{{ cls.label }}</span>
+                {% endfor %}
+              </div>
+            </div>
+
+            <div class="split">
+              <div class="block">
+                <div class="block-head">
+                  <h3>Facts the app wrote</h3>
+                  <span class="chip asserted sm">asserted</span>
+                </div>
+                <dl class="facts">
+                  <div><dt>Service</dt><dd>{{ result.facts.service }}</dd></div>
+                  <div><dt>Issue type</dt><dd>{{ result.facts.issue_type }}</dd></div>
+                  <div><dt>Reporter</dt><dd>{{ result.facts.reporter }}</dd></div>
+                  <div><dt>Status</dt><dd>{{ result.facts.status }}</dd></div>
+                  <div class="facts-wide"><dt>Description</dt><dd>{{ result.facts.description }}</dd></div>
+                </dl>
+              </div>
+
+              <div class="block">
+                <div class="block-head">
+                  <h3>Change one fact</h3>
+                  <span class="block-note">HermiT runs again</span>
+                </div>
+                <form class="control" method="post" action="{{ url_for('change_service', ticket_id=result.id) }}">
+                  <label class="field-label" for="change-service">Affected service</label>
+                  <div class="control-row">
+                    <select id="change-service" name="service">
+                      {% for item in options.services %}
+                      <option value="{{ item.name }}" {% if item.name == result.facts.service_name %}selected{% endif %}>{{ item.label }}</option>
+                      {% endfor %}
+                    </select>
+                    <button class="btn btn-quiet" type="submit">Re-reason</button>
+                  </div>
+                </form>
+                <form class="control" method="post" action="{{ url_for('change_status', ticket_id=result.id) }}">
+                  <label class="field-label" for="change-status">Status</label>
+                  <div class="control-row">
+                    <select id="change-status" name="status">
+                      {% for status in options.statuses %}
+                      <option value="{{ status }}" {% if status == result.facts.status %}selected{% endif %}>{{ status }}</option>
+                      {% endfor %}
+                    </select>
+                    <button class="btn btn-quiet" type="submit">Re-reason</button>
+                  </div>
+                </form>
+              </div>
+            </div>
+
+            <details class="explain">
+              <summary>Why the reasoner said so &mdash; full text</summary>
+              <ul>
+                {% for note in result.notes %}<li>{{ note }}</li>{% endfor %}
+              </ul>
+            </details>
+          </div>
+        {% else %}
+          <div class="panel-head">
+            <div class="panel-title">
+              <p class="eyebrow">Case file</p>
+              <h2 id="case-title">Nothing selected</h2>
+            </div>
+          </div>
+          <div class="empty-state">
+            <svg class="empty-mark" viewBox="0 0 48 48" aria-hidden="true" focusable="false">
+              <rect x="4" y="4" width="40" height="40" rx="10" />
+              <path d="M16 17h9a5 5 0 0 1 0 10h-9z" />
+              <path d="M16 27h10a5 5 0 0 1 0 10" opacity=".45" />
+            </svg>
+            <p class="empty-title">No ticket yet</p>
+            <p class="empty-body">Report an issue on the left. HermiT reads the ontology and hands back the responsible team, the priority and the classes that follow from the facts.</p>
+            <ol class="empty-steps">
+              <li>Pick the issue type, the affected service and the reporter.</li>
+              <li>The app writes those four facts plus the status.</li>
+              <li>Team, priority and ticket classes come back inferred, with the chain that produced them.</li>
+            </ol>
+          </div>
+        {% endif %}
+      </section>
+    </div>
+
+    <section id="queues" class="section" aria-labelledby="queues-title">
+      <div class="section-head">
+        <h2 id="queues-title">Team queues</h2>
+        <p class="section-note">Built from the inferred <code>assignedTo</code> on every page load</p>
+      </div>
+      <div class="queue-grid">
+        {% for team in teams %}
+        <article class="queue team-{{ team.key }}">
+          <div class="ring" style="--pct: {{ team.share }}">
+            <span class="ring-num">{{ team.ids|length }}</span>
+            <span class="ring-label">ticket{{ '' if team.ids|length == 1 else 's' }}</span>
+          </div>
+          <div class="queue-body">
+            <div class="queue-top">
+              <span class="queue-dot" aria-hidden="true"></span>
+              <h3>{{ team.label }}</h3>
+            </div>
+            <p class="queue-ids">
+              {% for ticket_id in team.ids %}<a href="{{ url_for('index', ticket=ticket_id) }}">#{{ ticket_id }}</a>{% else %}<span class="queue-empty">none in queue</span>{% endfor %}
+            </p>
+          </div>
+        </article>
+        {% endfor %}
+      </div>
+    </section>
+
+    <section id="tickets" class="panel" aria-labelledby="tickets-title">
+      <div class="panel-head">
+        <div class="panel-title">
+          <p class="eyebrow">Log</p>
+          <h2 id="tickets-title">All tickets</h2>
+        </div>
+        <p class="head-note">Team and priority are inferred again on every page load</p>
+      </div>
+
+      {% if tickets %}
+      <div class="table-wrap">
+        <table>
+          <thead>
+            <tr>
+              <th scope="col">Ticket</th>
+              <th scope="col">Service <span class="th-tag">app</span></th>
+              <th scope="col">Issue type <span class="th-tag">app</span></th>
+              <th scope="col">Status <span class="th-tag">app</span></th>
+              <th scope="col">Team <span class="th-tag is-inferred">inferred</span></th>
+              <th scope="col">Priority <span class="th-tag is-inferred">inferred</span></th>
+            </tr>
+          </thead>
+          <tbody>
+            {% for ticket in tickets %}
+            {% set inferred = results.get(ticket.id) %}
+            <tr class="{% if result and ticket.id == result.id %}is-selected{% endif %}">
+              <td class="cell-id"><a href="{{ url_for('index', ticket=ticket.id) }}">#{{ ticket.id }}</a></td>
+              <td>{{ inferred.facts.service if inferred else ticket.service }}</td>
+              <td>{{ inferred.facts.issue_type if inferred else ticket.issue_type }}</td>
+              <td><span class="pill status-{{ inferred.status_key if inferred else 'open' }}">{{ ticket.status }}</span></td>
+              <td>
+                {% if inferred and inferred.team %}
+                <span class="team-badge team-{{ inferred.team_key }}"><span class="queue-dot" aria-hidden="true"></span>{{ inferred.team.label }}</span>
+                {% else %}<span class="dash">&mdash;</span>{% endif %}
+              </td>
+              <td>
+                {% if inferred and inferred.priority %}
+                <span class="pill prio-{{ inferred.priority_key }}">{{ inferred.priority.label }}</span>
+                {% else %}<span class="dash">&mdash;</span>{% endif %}
+              </td>
+            </tr>
+            {% endfor %}
+          </tbody>
+        </table>
+      </div>
+      {% else %}
+      <p class="empty-line">No tickets stored yet. Submit one above and it appears here with its inferred team and priority.</p>
+      {% endif %}
+    </section>
+
+    <footer class="footer">
+      <p>Ontology <code>SmartITHelpDesk.owl</code> &middot; {{ rules|length }} SWRL rules loaded from the file &middot; reasoner HermiT</p>
+      <form method="post" action="{{ url_for('reset') }}">
+        <button class="btn btn-ghost" type="submit">Clear all tickets</button>
+      </form>
+    </footer>
+  </main>
+</div>
+
+<script src="{{ url_for('static', filename='app.js') }}" defer></script>
+</body>
+</html>
